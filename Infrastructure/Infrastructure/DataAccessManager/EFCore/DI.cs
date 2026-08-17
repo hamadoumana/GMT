@@ -26,18 +26,21 @@ public static class DI
         {
             case "MySql":
                 services.AddDbContext<DataContext>(options =>
-                    options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)))
+                    options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)),
+                        mySqlOptions => mySqlOptions.EnableRetryOnFailure())
                     .LogTo(Log.Information, LogLevel.Information)
                     .EnableSensitiveDataLogging()
                 );
                // break;
 			    services.AddDbContext<CommandContext>(options =>
-			        options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)))
+			        options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)),
+			            mySqlOptions => mySqlOptions.EnableRetryOnFailure())
 			        .LogTo(Log.Information, LogLevel.Information)
 			        .EnableSensitiveDataLogging()
 			    );
 			    services.AddDbContext<QueryContext>(options =>
-			       options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)))
+			       options.UseMySql(connectionString, new MySqlServerVersion(new Version(8, 0, 21)),
+			           mySqlOptions => mySqlOptions.EnableRetryOnFailure())
 			        .LogTo(Log.Information, LogLevel.Information)
 			        .EnableSensitiveDataLogging()
 			   );
